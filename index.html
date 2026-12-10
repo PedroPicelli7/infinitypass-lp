@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Infinity Pass</title>
-<meta name="claude:search" content="Site institucional da Infinity Pass, empresa de sistemas inteligentes com IA, consultoria de gestão financeira e empresarial, análise de dados e criação de sites. Página escura em preto e branco com o logo em 3D que acompanha o scroll e uma linha contínua que se desenha conectando as seções. Landing page com motion design, serviços, método, fluxo de um sistema, identidade visual e contato.">
+<meta name="claude:search" content="Portfólio de Pedro Picelli, estudante de Ciência da Computação, apresentado pela InfinityPass, seu projeto de desenvolvimento front-end. Página escura em preto e branco com o logo em 3D que acompanha o scroll e uma linha contínua que se desenha entre as seções. Mostra o que ele faz com React, JavaScript, HTML/CSS e Firebase, seus projetos com links para o GitHub, uma seção sobre ele e um formulário de contato.">
+<meta name="description" content="Pedro Picelli: desenvolvimento front-end com React, JavaScript, HTML/CSS e Firebase, com motion design. Portfólio e projetos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -104,6 +105,28 @@ body.gl .anchor .fb{opacity:0}
 .hub svg{width:42%;height:auto;color:#fff}
 .hub span{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--mute)}
 .note{margin-top:14px;font-size:13px;color:var(--mute)}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 16px;margin-top:48px}
+.proj article{position:relative;background:rgba(20,20,20,.86);border:1px solid var(--line);border-radius:18px;padding:28px 24px 24px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.proj .node{position:absolute;top:-8px;left:24px}
+.proj .st{align-self:flex-start;font-size:13px;color:#0a0a0a;background:#fff;border-radius:999px;padding:2px 10px}
+.proj .st.w{background:transparent;color:#cfcfcf;border:1px solid #555}
+.proj p{color:#bdbdbd;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;color:#e5e5e5;border:1px solid #3a3a3a;border-radius:8px;padding:2px 8px}
+.proj .go{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:15px}
+.proj .go{justify-content:flex-start;gap:20px;flex-wrap:wrap}
+.proj .go a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-bottom:1px solid #777}
+.proj .go span{color:var(--mute);font-size:14px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
+.about .txt{display:grid;gap:16px}
+.about>.node{position:absolute;top:-30px;left:calc((100% - 56px)*1.2/2.2 + 21px)}
+.about .txt p{color:#c4c4c4;font-size:17px;max-width:38em}
+.about .facts{display:grid;gap:12px}
+.about .facts>div{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(20,20,20,.86)}
+.about .facts small{display:block;color:var(--mute);font-size:13px}
+.about .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 /* identity (white band) */
 .white{background:#fff;color:#0a0a0a;z-index:1}
 .white .mute,.white p{color:#4a4a4a}
@@ -147,6 +170,7 @@ footer{position:relative;z-index:2;border-top:1px solid #1d1d1d;padding:28px max
 footer .brand{color:#fff}
 @media(max-width:1000px){
 .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proj{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps li{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}
 .steps .out{grid-column:2/-1;border-left:0;padding-left:0}
 .sym .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
@@ -168,7 +192,11 @@ nav .btn{margin-left:auto}
 .contact .top>.node{top:0}
 .steps li{position:relative}.steps li>.node{position:absolute;left:-27px;top:34px;margin:0}
 .head,.id,.contact .in,.sym .in{grid-template-columns:minmax(0,1fr)}
-.svc{grid-template-columns:minmax(0,1fr)}
+.svc,.proj{grid-template-columns:minmax(0,1fr)}
+.proj{gap:28px}
+.about{grid-template-columns:minmax(0,1fr);gap:32px}
+.about>.node{left:-27px;top:6px}
+.proj .node{position:absolute;left:-27px;top:28px;margin:0}
 .steps li{grid-template-columns:28px minmax(0,1fr);gap:8px 16px}
 .steps li>*:not(.node){grid-column:2}
 .flow{grid-template-columns:minmax(0,1fr);gap:56px;padding:28px 16px 40px}
@@ -187,8 +215,8 @@ form .two{grid-template-columns:minmax(0,1fr)}
 
 <nav aria-label="Principal">
   <a class="brand" href="#topo"><svg aria-hidden="true"><use href="#lg"/></svg>Infinity Pass</a>
-  <div class="links"><a href="#servicos">Serviços</a><a href="#simbolo">O símbolo</a><a href="#metodo">Método</a><a href="#sistemas">Sistemas</a><a href="#identidade">Identidade</a></div>
-  <a class="btn solid" href="#contato">Agendar consulta</a>
+  <div class="links"><a href="#servicos">O que faço</a><a href="#metodo">Processo</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a></div>
+  <a class="btn solid" href="#contato">Contato</a>
   <div id="bar"></div>
 </nav>
 
@@ -197,9 +225,9 @@ form .two{grid-template-columns:minmax(0,1fr)}
 
 <section class="band hero">
   <div class="in">
-    <h1>Sistemas inteligentes que produzem por você.</h1>
-    <p class="lead">A Infinity Pass cria sistemas com inteligência artificial, sites e análises de dados para empresas que querem resolver a gestão financeira e operacional de vez, com processos que continuam rodando enquanto você cuida do negócio.</p>
-    <div class="cta"><a class="btn solid" href="#contato">Agendar uma consulta</a><a class="btn ghost" href="#servicos">Ver o que fazemos</a></div>
+    <h1>Sites e interfaces web com movimento.</h1>
+    <p class="lead">Sou Pedro Picelli, estudante de Ciência da Computação. A InfinityPass é o meu projeto de desenvolvimento front-end: sites e interfaces com React, JavaScript, HTML/CSS e Firebase, com motion design. Este site é uma amostra do que eu faço.</p>
+    <div class="cta"><a class="btn solid" href="#projetos">Ver projetos</a><a class="btn ghost" href="#contato">Entrar em contato</a></div>
     <div class="start"><span class="node on" data-node></span>Role a página e acompanhe a linha</div>
     <div class="anchor" id="a-hero"><svg class="fb" aria-label="Logo Infinity Pass" role="img"><use href="#lg"/></svg></div>
   </div>
@@ -207,31 +235,31 @@ form .two{grid-template-columns:minmax(0,1fr)}
 
 <section class="band" id="servicos">
   <div class="in">
-    <div class="head"><span class="node" data-node></span><h2>Quatro frentes, uma mesma linha de raciocínio.</h2><p>Começamos entendendo o problema de gestão e terminamos com uma ferramenta que trabalha sozinha. Cada serviço se conecta ao próximo.</p></div>
+    <div class="head"><span class="node" data-node></span><h2>O que eu faço.</h2><p>Front-end do começo ao fim: da estrutura da página à animação, com atenção a responsividade, acessibilidade e velocidade.</p></div>
     <div class="svc">
       <article><span class="node" data-node></span>
-        <svg class="ic" viewBox="0 0 44 44"><rect x="8" y="8" width="28" height="28" rx="6"/><path d="M15 22h4l2-5 3 10 2-5h3"/><path d="M14 4v4M22 4v4M30 4v4M14 36v4M22 36v4M30 36v4M4 14h4M4 22h4M4 30h4M36 14h4M36 22h4M36 30h4"/></svg>
-        <h3>Sistemas inteligentes com IA</h3>
-        <p>Agentes e automações que leem documentos, respondem clientes, classificam lançamentos e geram relatórios sem trabalho manual.</p>
-        <ul><li>Automação de rotinas</li><li>Assistentes com IA</li><li>Integração com ERP e planilhas</li></ul>
-      </article>
-      <article><span class="node" data-node></span>
-        <svg class="ic" viewBox="0 0 44 44"><path d="M6 36h32"/><path d="M10 30V20M18 30V12M26 30V16M34 30V8"/><circle cx="34" cy="8" r="0.5"/></svg>
-        <h3>Consultoria financeira e empresarial</h3>
-        <p>Consultas para destravar o caixa, a precificação e os indicadores da empresa, com um plano claro do que mudar primeiro.</p>
-        <ul><li>Fluxo de caixa e DRE</li><li>Precificação e margem</li><li>Indicadores de gestão</li></ul>
-      </article>
-      <article><span class="node" data-node></span>
-        <svg class="ic" viewBox="0 0 44 44"><circle cx="20" cy="20" r="12"/><path d="M29 29l9 9"/><path d="M14 23l4-4 3 3 5-6"/></svg>
-        <h3>Análise de dados</h3>
-        <p>Transformamos vendas, estoque e finanças em painéis que mostram onde está o dinheiro, o desperdício e a oportunidade.</p>
-        <ul><li>Dashboards de gestão</li><li>Previsão de demanda</li><li>Limpeza e organização de bases</li></ul>
-      </article>
-      <article><span class="node" data-node></span>
         <svg class="ic" viewBox="0 0 44 44"><rect x="4" y="8" width="36" height="28" rx="4"/><path d="M4 15h36"/><path d="M17 22l-4 4 4 4M27 22l4 4-4 4"/></svg>
-        <h3>Sites e sistemas web</h3>
-        <p>Sites com motion design, áreas de cliente e sistemas sob medida, rápidos e prontos para crescer junto com a empresa.</p>
-        <ul><li>Sites institucionais</li><li>Plataformas e painéis</li><li>Landing pages animadas</li></ul>
+        <h3>Sites e landing pages</h3>
+        <p>Páginas responsivas em HTML, CSS e JavaScript, sem framework quando o projeto não precisa de um.</p>
+        <ul><li>HTML semântico</li><li>CSS Grid e Flexbox</li><li>JavaScript moderno</li></ul>
+      </article>
+      <article><span class="node" data-node></span>
+        <svg class="ic" viewBox="0 0 44 44"><ellipse cx="22" cy="22" rx="17" ry="6.5"/><ellipse cx="22" cy="22" rx="17" ry="6.5" transform="rotate(60 22 22)"/><ellipse cx="22" cy="22" rx="17" ry="6.5" transform="rotate(120 22 22)"/><circle cx="22" cy="22" r="2"/></svg>
+        <h3>Interfaces com React</h3>
+        <p>Telas montadas com componentes reutilizáveis, estado e formulários, pensadas para crescer sem virar bagunça.</p>
+        <ul><li>Componentes e props</li><li>Estado e hooks</li><li>Formulários e validação</li></ul>
+      </article>
+      <article><span class="node" data-node></span>
+        <svg class="ic" viewBox="0 0 44 44"><path d="M6 34c6-14 12-22 18-22s8 8 14 8"/><circle cx="6" cy="34" r="2.5"/><circle cx="38" cy="20" r="2.5"/><path d="M24 4v6M24 34v6"/></svg>
+        <h3>Motion design na web</h3>
+        <p>Animações ligadas ao scroll, linhas em SVG que se desenham e modelos 3D com Three.js, sem pesar a página.</p>
+        <ul><li>Animação por scroll</li><li>SVG animado</li><li>3D com Three.js</li></ul>
+      </article>
+      <article><span class="node" data-node></span>
+        <svg class="ic" viewBox="0 0 44 44"><path d="M10 34L16 6l6 12 4-8 8 24z"/><path d="M10 34l12 6 12-6"/></svg>
+        <h3>Firebase</h3>
+        <p>Back-end pronto para projetos front-end: login de usuários, banco de dados em tempo real e hospedagem.</p>
+        <ul><li>Authentication</li><li>Firestore</li><li>Hosting</li></ul>
       </article>
     </div>
   </div>
@@ -248,8 +276,8 @@ form .two{grid-template-columns:minmax(0,1fr)}
     <div class="anchor" id="a-mid"><svg class="fb" aria-label="Logo Infinity Pass" role="img"><use href="#lg"/></svg></div>
     <div class="col r">
       <span class="big">∞</span>
-      <h2>É assim que um bom sistema funciona.</h2>
-      <p>Os dados entram, a inteligência trabalha, o resultado volta como decisão e o ciclo recomeça. Você não precisa empurrar cada etapa.</p>
+      <h2>O site segue a mesma ideia.</h2>
+      <p>Uma linha contínua atravessa a página e liga cada seção à próxima, e o próprio símbolo, em 3D, acompanha o scroll do início ao fim.</p>
     </div>
     <div class="bot"><span class="node" data-node></span></div>
   </div>
@@ -257,36 +285,36 @@ form .two{grid-template-columns:minmax(0,1fr)}
 
 <section class="band" id="metodo">
   <div class="in">
-    <div class="head"><span class="node" data-node></span><h2>Do diagnóstico ao sistema rodando sozinho.</h2><p>Quatro etapas ligadas na mesma linha. Cada uma entrega algo concreto antes de passar para a próxima.</p></div>
+    <div class="head"><span class="node" data-node></span><h2>Como eu construo um site.</h2><p>Quatro etapas ligadas na mesma linha. Foi assim que este site foi feito, inclusive os testes.</p></div>
     <ol class="steps">
-      <li><span class="node" data-node></span><h3>Diagnóstico</h3><p>Uma consulta para entender o negócio, os números e onde o tempo da equipe está sendo gasto com tarefas repetitivas.</p><div class="out"><b>Você recebe</b>Mapa dos gargalos e prioridades</div></li>
-      <li><span class="node" data-node></span><h3>Arquitetura</h3><p>Desenhamos o sistema: quais dados entram, onde a IA atua, quais relatórios e alertas saem e quem usa cada parte.</p><div class="out"><b>Você recebe</b>Plano do sistema e escopo fechado</div></li>
-      <li><span class="node" data-node></span><h3>Desenvolvimento</h3><p>Construímos as automações, integrações, painéis e o site, com entregas curtas para você testar desde cedo.</p><div class="out"><b>Você recebe</b>Sistema funcionando com seus dados</div></li>
-      <li><span class="node" data-node></span><h3>Operação contínua</h3><p>O sistema entra na rotina, aprende com o uso e é acompanhado de perto. Ajustamos e evoluímos conforme a empresa cresce.</p><div class="out"><b>Você recebe</b>Acompanhamento e melhorias</div></li>
+      <li><span class="node" data-node></span><h3>Planejamento</h3><p>Entender o objetivo da página, quem vai usar e o conteúdo, e organizar as seções antes de escrever código.</p><div class="out"><b>Resultado</b>Estrutura e conteúdo definidos</div></li>
+      <li><span class="node" data-node></span><h3>Design</h3><p>Identidade visual, tipografia, cores e a ideia de movimento que liga a página, pensando primeiro no celular.</p><div class="out"><b>Resultado</b>Layout e identidade</div></li>
+      <li><span class="node" data-node></span><h3>Desenvolvimento</h3><p>HTML, CSS e JavaScript ou React, com as animações feitas para rodar leves em qualquer tela.</p><div class="out"><b>Resultado</b>Site funcionando e responsivo</div></li>
+      <li><span class="node" data-node></span><h3>Testes</h3><p>Testes automatizados de responsividade, contraste, navegação por teclado, formulário e versão sem 3D.</p><div class="out"><b>Resultado</b>Site revisado e publicado</div></li>
     </ol>
   </div>
 </section>
 
 <section class="band" id="sistemas">
   <div class="in">
-    <div class="head"><span class="node" data-node></span><h2>Como um sistema produz por você.</h2><p>Tudo o que hoje chega espalhado, em planilha, e-mail e WhatsApp, passa por um único fluxo e volta como informação pronta para decidir.</p></div>
+    <div class="head"><span class="node" data-node></span><h2>Como este site foi feito.</h2><p>Do arquivo de imagem do logo até a página publicada: o que entrou, as ferramentas no meio e o que saiu.</p></div>
     <div class="flow" id="flow">
       <svg class="links" id="flinks" aria-hidden="true"></svg>
       <ul id="fin"><li class="k">Entradas</li>
-        <li class="pill"><i></i><span>Planilhas e extratos<small>Bancos, cartões, Excel</small></span></li>
-        <li class="pill"><i></i><span>ERP e sistema de vendas<small>Pedidos, estoque, notas</small></span></li>
-        <li class="pill"><i></i><span>WhatsApp e e-mail<small>Pedidos e dúvidas de clientes</small></span></li>
-        <li class="pill"><i></i><span>Documentos<small>Contratos, boletos, PDFs</small></span></li>
+        <li class="pill"><i></i><span>Logo em PNG<small>Vetorizado em SVG com OpenCV</small></span></li>
+        <li class="pill"><i></i><span>Textos e contatos<small>Conteúdo da página</small></span></li>
+        <li class="pill"><i></i><span>Referências visuais<small>Sites com motion design</small></span></li>
+        <li class="pill"><i></i><span>Mockup do cartão<small>Identidade aplicada</small></span></li>
       </ul>
-      <div class="hub" id="hub"><span class="node" data-node style="position:absolute;top:-8px;left:50%;margin-left:-7px"></span><svg aria-hidden="true" viewBox="0 0 856.0 1000"><use href="#lg"/></svg><span>IA Infinity Pass</span></div>
+      <div class="hub" id="hub"><span class="node" data-node style="position:absolute;top:-8px;left:50%;margin-left:-7px"></span><svg aria-hidden="true" viewBox="0 0 856.0 1000"><use href="#lg"/></svg><span>HTML, CSS e JS</span></div>
       <ul id="fout"><li class="k">Saídas</li>
-        <li class="pill"><i></i><span>Relatórios automáticos<small>DRE e fluxo de caixa toda semana</small></span></li>
-        <li class="pill"><i></i><span>Alertas de caixa<small>Antes da conta apertar</small></span></li>
-        <li class="pill"><i></i><span>Previsões<small>Vendas, compras e demanda</small></span></li>
-        <li class="pill"><i></i><span>Atendimento com IA<small>Respostas 24 horas por dia</small></span></li>
+        <li class="pill"><i></i><span>Logo 3D<small>Three.js, acompanhando o scroll</small></span></li>
+        <li class="pill"><i></i><span>Linha entre seções<small>SVG desenhado pelo scroll</small></span></li>
+        <li class="pill"><i></i><span>Layout responsivo<small>De 360 px a telas grandes</small></span></li>
+        <li class="pill"><i></i><span>Testes automatizados<small>Playwright, publicado na Vercel</small></span></li>
       </ul>
     </div>
-    <p class="note">Exemplo ilustrativo de arquitetura. Cada projeto é desenhado a partir do diagnóstico da sua empresa.</p>
+    <p class="note">O código está aberto no GitHub, no repositório infinitypass-lp.</p>
   </div>
 </section>
 
@@ -308,24 +336,91 @@ form .two{grid-template-columns:minmax(0,1fr)}
   </div>
 </section>
 
+<section class="band" id="projetos">
+  <div class="in">
+    <div class="head"><span class="node" data-node></span><h2>Projetos.</h2><p>Projetos que fiz e em que estou trabalhando, com o site no ar ou o código no GitHub.</p></div>
+    <div class="proj">
+      <article><span class="node" data-node></span>
+        <span class="st">Sistema web</span>
+        <h3>BaseMKT</h3>
+        <p>Sistema web com calculadoras de marketing (ROI, ROAS, markup, margem, CAC e LTV), módulo de prospecção e biblioteca de prompts de IA.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="go"><a href="https://base-mkt.vercel.app/auth.html">Ver o site</a><span>Código privado</span></div>
+      </article>
+      <article><span class="node" data-node></span>
+        <span class="st">React</span>
+        <h3>E-commerce 3D</h3>
+        <p>Loja com produto em 3D que gira na tela, carrinho com cupons, login, checkout pelo Mercado Pago com preços conferidos no servidor e painel de administração.</p>
+        <ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Three.js</li><li>Tailwind</li><li>Supabase</li></ul>
+        <div class="go"><a href="https://ecommerce-3d-demo.vercel.app">Ver o site</a><a href="https://github.com/PedroPicelli7/ecommerce-3d-demo">GitHub</a></div>
+      </article>
+      <article><span class="node" data-node></span>
+        <span class="st">Firebase</span>
+        <h3>CineSearch</h3>
+        <p>Busca de filmes com a API do TMDB, cadastro e login, favoritos, comentários e perfil com amigos adicionados por código.</p>
+        <ul class="tags"><li>JavaScript</li><li>Firebase Auth</li><li>Firestore</li><li>API REST</li></ul>
+        <div class="go"><a href="https://github.com/PedroPicelli7/Cinesearchs">Ver no GitHub</a></div>
+      </article>
+      <article><span class="node" data-node></span>
+        <span class="st w">Em desenvolvimento</span>
+        <h3>Live</h3>
+        <p>Aplicativo desktop para operação ao vivo em igreja, com biblioteca, multitrack, letras, luz e saídas para telão e retorno. Projeto em andamento, feito em parceria.</p>
+        <ul class="tags"><li>Aplicativo desktop</li></ul>
+        <div class="go"><span>Em andamento</span></div>
+      </article>
+      <article><span class="node" data-node></span>
+        <span class="st">Este site</span>
+        <h3>InfinityPass</h3>
+        <p>Site com motion design: o logo em 3D acompanha o scroll e uma linha se desenha entre as seções. Testado em vários tamanhos de tela.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Three.js</li><li>SVG</li></ul>
+        <div class="go"><a href="https://github.com/PedroPicelli7/infinitypass-lp">Ver no GitHub</a></div>
+      </article>
+      <article><span class="node" data-node></span>
+        <span class="st">Portfólio</span>
+        <h3>Portfólio pessoal</h3>
+        <p>Portfólio responsivo com projetos, formação e contatos. Funciona sem JavaScript e respeita a preferência por movimento reduzido.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="go"><a href="https://github.com/PedroPicelli7/portifolionovo">Ver no GitHub</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre">
+  <div class="in about">
+    <span class="node" data-node></span>
+    <div class="txt">
+      <h2>Sobre mim.</h2>
+      <p>Sou Pedro Picelli, estudante do 6º semestre de Ciência da Computação na FAM e técnico em Desenvolvimento de Sistemas pela ETEC. Gosto de interfaces que funcionam bem e têm movimento, e estou procurando estágio em desenvolvimento front-end.</p>
+      <div class="links"><a class="btn solid" href="https://www.linkedin.com/in/pedropicelli">LinkedIn</a><a class="btn ghost" href="https://github.com/PedroPicelli7">GitHub</a></div>
+    </div>
+    <div class="facts">
+      <div><small>Formação</small>Ciência da Computação, FAM, 6º semestre</div>
+      <div><small>Curso técnico</small>Desenvolvimento de Sistemas, ETEC</div>
+      <div><small>Procurando</small>Estágio em desenvolvimento front-end</div>
+      <div><small>Tecnologias</small>React, Next.js, TypeScript, JavaScript, HTML, CSS, Firebase e Supabase</div>
+    </div>
+  </div>
+</section>
+
 <section class="band contact" id="contato">
   <div class="in">
     <div class="top">
       <span class="node" data-node></span>
       <div class="anchor" id="a-end"><svg class="fb" aria-label="Logo Infinity Pass" role="img"><use href="#lg"/></svg></div>
-      <h2>Vamos desenhar o seu sistema?</h2>
-      <p>Conte o que está travando a gestão da sua empresa. A primeira conversa serve para entender o problema e mostrar o que dá para automatizar.</p>
+      <h2>Vamos conversar?</h2>
+      <p>Se você tem uma vaga de estágio em front-end ou quer saber mais sobre algum projeto, me mande uma mensagem.</p>
     </div>
     <div class="info">
       <div><small>E-mail</small><div class="row"><a href="mailto:infinitypass1208@gmail.com">infinitypass1208@gmail.com</a><button class="copy" type="button" data-copy="infinitypass1208@gmail.com">Copiar</button></div></div>
       <div><small>Instagram</small><a href="https://instagram.com/infinitypass">@infinitypass</a></div>
-      <div><small>Endereço</small>R. Rio Grande, 121, Jardim Colina<br>Americana, SP, 13478-290, Brasil</div>
-      <div><small>Atendimento</small>Consultas presenciais em Americana e região, e online para todo o Brasil.</div>
+      <div><small>Cidade</small>Americana, SP</div>
+      <div><small>LinkedIn e GitHub</small><a href="https://www.linkedin.com/in/pedropicelli">linkedin.com/in/pedropicelli</a><br><a href="https://github.com/PedroPicelli7">github.com/PedroPicelli7</a></div>
     </div>
     <form id="f" novalidate>
-      <div class="two"><label for="nome">Nome<input id="nome" name="nome" autocomplete="name" required></label><label for="empresa">Empresa<input id="empresa" name="empresa" autocomplete="organization"></label></div>
-      <label for="assunto">Assunto<select id="assunto" name="assunto"><option>Sistema com IA</option><option>Consultoria financeira e empresarial</option><option>Análise de dados</option><option>Site ou sistema web</option><option>Ainda não sei, quero conversar</option></select></label>
-      <label for="msg">O que você precisa resolver?<textarea id="msg" name="msg" required placeholder="Ex.: perco muito tempo fechando o caixa em planilhas todo mês"></textarea></label>
+      <div class="two"><label for="nome">Nome<input id="nome" name="nome" autocomplete="name" required></label><label for="empresa">Empresa (opcional)<input id="empresa" name="empresa" autocomplete="organization"></label></div>
+      <label for="assunto">Assunto<select id="assunto" name="assunto"><option>Vaga de estágio</option><option>Dúvida sobre um projeto</option><option>Outro assunto</option></select></label>
+      <label for="msg">Mensagem<textarea id="msg" name="msg" required placeholder="Ex.: temos uma vaga de estágio em front-end e gostaria de conversar"></textarea></label>
       <button class="btn solid" type="submit" style="justify-self:start">Preparar mensagem</button>
       <div id="done" role="status"><span>Sua mensagem está pronta. Envie pelo seu e-mail ou copie o texto.</span><div class="row"><a class="btn solid" id="mailgo" href="#">Abrir no e-mail</a><button class="copy" type="button" id="copymsg">Copiar mensagem</button></div></div>
     </form>
@@ -335,8 +430,8 @@ form .two{grid-template-columns:minmax(0,1fr)}
 
 <footer>
   <a class="brand" href="#topo"><svg aria-hidden="true"><use href="#lg"/></svg>Infinity Pass</a>
-  <span>Sistemas inteligentes · Gestão · Dados · Web</span>
-  <span>© 2026 Infinity Pass · Americana, SP</span>
+  <span>Pedro Picelli · Front-end · Motion design</span>
+  <span>© 2026 InfinityPass · Americana, SP</span>
 </footer>
 
 <script>
